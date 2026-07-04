@@ -12,7 +12,7 @@ defineProps<{ contact: SiteSettings['contact'] }>()
   <section
     data-snap
     data-nav="contact"
-    class="flex min-h-[100svh] w-full snap-start flex-col items-center justify-center shell-x nav-gutter"
+    class="relative flex min-h-[100svh] w-full snap-start flex-col items-center justify-center shell-x nav-gutter"
   >
     <div v-reveal class="reveal mx-auto flex max-w-xl flex-col items-center gap-[var(--contact-gap)] text-center">
       <span class="meta-type">Contact</span>
@@ -32,5 +32,15 @@ defineProps<{ contact: SiteSettings['contact'] }>()
       </a>
       <p class="meta-type">{{ contact.note }}</p>
     </div>
+
+    <!-- Builder's signature — pinned to the base of the closing panel. -->
+    <a
+      href="https://stussysenik.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="meta-type absolute inset-x-0 bottom-6 mx-auto w-fit transition-colors duration-500 ease-luxe hover:text-accent"
+    >
+      — Designed and engineered by Stüssy Senik ↗
+    </a>
   </section>
 </template>

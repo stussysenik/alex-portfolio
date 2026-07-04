@@ -1,48 +1,45 @@
 import { defineField, defineType } from 'sanity'
+import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list'
+import { youtubeId } from '../lib/youtube'
 
 /**
  * work — one portfolio entry / moving-image piece.
- * The youtubeId is the parametric "host" field that drives the front-end embed.
+ *
+ * Order is a drag-reorderable rank (orderRankField) rather than a manual
+ * number. The YouTube field takes a pasted link OR a bare id; it's validated to
+ * ensure a real 11-char id is extractable, and the front-end normalises it at
+ * render (see app/lib/youtube.ts) so visitors always get a clean embed.
  */
 export const work = defineType({
   name: 'work',
   title: 'Work',
   type: 'document',
+  orderings: [orderRankOrdering],
   fields: [
-    defineField({
-      name: 'order',
-      title: 'Order',
-      type: 'number',
-      description: 'Sort position (ascending).',
-      validation: (r) => r.required(),
-    }),
-    defineField({
-      name: 'index',
-      title: 'Index label',
-      type: 'string',
-      description: 'Two-digit label shown in the mono meta layer, e.g. "01".',
-      validation: (r) => r.required(),
-    }),
+    orderRankField({ type: 'work' }),
     defineField({
       name: 'name',
       title: 'Name',
       type: 'string',
-      description: 'Parametric headline text.',
+      description: 'Song / piece title.',
       validation: (r) => r.required(),
     }),
     defineField({
       name: 'artist',
       title: 'Artist',
       type: 'string',
-      description: 'Parametric sub-headline text.',
+      description: 'Artist / credit line.',
       validation: (r) => r.required(),
     }),
     defineField({
       name: 'youtubeId',
-      title: 'YouTube ID',
+      title: 'YouTube link',
       type: 'string',
-      description: 'The 11-character video id from the YouTube URL (the host).',
-      validation: (r) => r.required().length(11),
+      description: 'Paste the full YouTube link — or the 11-character ID.',
+      validation: (r) =>
+        r
+          .required()
+          .custom((v) => (!v || youtubeId(v) ? true : 'That is not a valid YouTube link or ID.')),
     }),
     defineField({
       name: 'poster',
@@ -58,7 +55,5 @@ export const work = defineType({
       description: 'Accessible description of the piece.',
     }),
   ],
-  preview: {
-    select: { title: 'name', subtitle: 'artist', media: 'poster' },
-  },
+  preview: { select: { title: 'name', subtitle: 'artist', media: 'poster' } },
 })

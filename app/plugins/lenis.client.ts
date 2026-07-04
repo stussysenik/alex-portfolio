@@ -6,7 +6,7 @@ import Lenis from 'lenis'
  * snapping is layered on top in the page (see useSectionSnap). Honours
  * prefers-reduced-motion by dropping to native scroll.
  */
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const lenis = new Lenis({
@@ -25,10 +25,15 @@ export default defineNuxtPlugin((nuxtApp) => {
   }
   frame = requestAnimationFrame(raf)
 
-  nuxtApp.hook('app:unmounted', () => {
-    cancelAnimationFrame(frame)
-    lenis.destroy()
-  })
+  // App-lifetime singleton: the browser reclaims the rAF + Lenis on unload, so
+  // explicit teardown only matters under HMR (dev), where Vite disposes the
+  // module. In production this is a no-op.
+  if (import.meta.hot) {
+    import.meta.hot.dispose(() => {
+      cancelAnimationFrame(frame)
+      lenis.destroy()
+    })
+  }
 
   return {
     provide: { lenis },

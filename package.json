@@ -8,7 +8,10 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "studio:build": "pnpm --dir studio install && pnpm --dir studio build",
+    "studio:integrate": "node scripts/integrate-studio.mjs",
+    "vercel-build": "pnpm run studio:build && pnpm run studio:integrate && nuxt build"
   },
   "devDependencies": {
     "@nuxt/fonts": "^0.14.0",
@@ -20,6 +23,7 @@
     "vue-tsc": "^3.3.5"
   },
   "dependencies": {
+    "@nuxtjs/sanity": "^2.3.0",
     "@sanity/client": "^7.23.0",
     "groq": "^6.1.0",
     "lenis": "^1.3.23"

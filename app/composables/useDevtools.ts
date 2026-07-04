@@ -68,7 +68,6 @@ export const CONTROLS: ControlGroup[] = [
   {
     group: 'Relationships',
     items: [
-      { key: '--head-gap', label: 'Index ↔ title', unit: 'px', min: 0, max: 64, step: 1 },
       { key: '--title-artist-gap', label: 'Title ↔ artist', unit: 'px', min: 0, max: 40, step: 1 },
       { key: '--contact-gap', label: 'Contact stack gap', unit: 'px', min: 0, max: 96, step: 1 },
       { key: '--nav-stack', label: 'Nav label gap', unit: 'px', min: 8, max: 120, step: 1 },
@@ -86,20 +85,19 @@ const BASE: Record<string, number> = {
   '--shell-x': 24,
   '--nav-gutter': 56,
   '--nav-w': 56,
-  '--nav-label': 22.4,
+  '--nav-label': 18,
   '--work-pad-y': 14,
   '--work-max': 1024,
   '--stack-gap': 24,
   '--title': 24,
   '--title-leading': 1.05,
   '--title-tracking': -0.025,
-  '--artist': 12,
+  '--artist': 14,
   '--artist-tracking': 0.18,
-  '--meta': 10.56,
+  '--meta': 10,
   '--meta-tracking': 0.32,
   '--contact': 18,
   // Relationships (element ↔ element)
-  '--head-gap': 12,
   '--title-artist-gap': 4,
   '--contact-gap': 32,
   '--nav-stack': 48,
@@ -111,14 +109,17 @@ const SM_OVERRIDES: Record<string, number> = {
   '--nav-gutter': 80,
   '--nav-w': 80,
   '--stack-gap': 32,
-  '--title': 30,
-  '--artist': 14,
-  '--contact': 20,
+  // Fluid curve values at 640px viewport:
+  '--title': 28,
+  '--artist': 16,
+  '--contact': 19,
 }
 const LG_OVERRIDES: Record<string, number> = {
   '--shell-x': 80,
   '--nav-gutter': 112,
-  '--title': 36,
+  // Fluid curve values at 1024px viewport:
+  '--title': 33,
+  '--artist': 20,
 }
 
 /** Each breakpoint stores a COMPLETE, independent set (cascade pre-resolved). */

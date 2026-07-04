@@ -12,7 +12,6 @@ export function useSectionSnap() {
     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-snap]'))
     const snap = new Snap($lenis, {
       type: 'mandatory',
-      velocityThreshold: 0.4,
       duration: 1.1,
       easing: (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)),
     })

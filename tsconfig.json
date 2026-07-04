@@ -1,0 +1,11 @@
+{
+  // Nuxt 4 solution-style root config: references the generated project
+  // tsconfigs in .nuxt. Run `nuxt prepare` (postinstall) to (re)generate them.
+  "files": [],
+  "references": [
+    { "path": "./.nuxt/tsconfig.app.json" },
+    { "path": "./.nuxt/tsconfig.server.json" },
+    { "path": "./.nuxt/tsconfig.shared.json" },
+    { "path": "./.nuxt/tsconfig.node.json" }
+  ]
+}

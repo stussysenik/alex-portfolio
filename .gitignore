@@ -16,4 +16,10 @@ node_modules
 # Sanity studio
 studio/node_modules
 studio/dist
+studio/import
 .vercel
+
+# Studio build folded into the Nuxt public dir at deploy (generated)
+public/static
+public/upload
+studio/.sanity

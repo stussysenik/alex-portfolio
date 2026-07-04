@@ -30,23 +30,24 @@
   --shell-x: 24px; /* page padding, left+right */
   --nav-gutter: 56px; /* left rail offset for content */
   --nav-w: 56px; /* side-nav rail width */
-  --nav-label: 22.4px; /* rotated WORK/CONTACT label size */
+  /* Fluid type scale — clamp(mobile, viewport-linear, desktop)
+     Range: 375px → 1280px. No breakpoint overrides needed for these. */
+  --nav-label: clamp(1.125rem, calc(0.970rem + 0.663vw), 1.5rem); /* 18px → 24px */
   --work-pad-y: 14vh; /* work section vertical breathing room */
   --work-max: 1024px; /* work content column max-width */
   --stack-gap: 24px; /* gap between title block and media */
-  --title: 24px; /* work title (NAME) size */
+  --title: clamp(1.5rem, calc(1.189rem + 1.326vw), 2.25rem); /* 24px → 36px */
   --title-leading: 1.05; /* work title line-height */
   --title-tracking: -0.025em; /* work title letter-spacing */
-  --artist: 12px; /* ARTIST label size */
+  --artist: clamp(0.875rem, calc(0.668rem + 0.884vw), 1.375rem); /* 14px → 22px */
   --artist-tracking: 0.18em;
-  --meta: 10.56px; /* mono meta layer (indices, captions) size */
+  --meta: clamp(0.625rem, calc(0.573rem + 0.221vw), 0.75rem); /* 10px → 12px */
   --meta-tracking: 0.32em;
-  --contact: 18px; /* contact email size */
+  --contact: clamp(1.125rem, calc(1.021rem + 0.442vw), 1.375rem); /* 18px → 22px */
 
   /* ── Relationships (element ↔ element gaps & ties) ────────────
      The spatial relationships between elements, hoisted out of the
      component markup so the devtool can tune how parts sit together. */
-  --head-gap: 12px; /* work index ↔ title block */
   --title-artist-gap: 4px; /* work title ↔ artist line */
   --contact-gap: 32px; /* contact glyph ↔ email ↔ note stack */
   --nav-stack: 48px; /* gap between side-nav labels */
@@ -60,9 +61,6 @@
     --nav-gutter: 80px;
     --nav-w: 80px;
     --stack-gap: 32px;
-    --title: 30px;
-    --artist: 14px;
-    --contact: 20px;
   }
 }
 
@@ -70,7 +68,6 @@
   :root {
     --shell-x: 80px;
     --nav-gutter: 112px;
-    --title: 36px;
   }
 }
 

@@ -2,8 +2,6 @@
 
 export type Work = {
   id: string
-  /** Two-digit index shown in the mono meta layer. */
-  index: string
   /** Parametric headline text. */
   name: string
   /** Parametric sub-headline text. */

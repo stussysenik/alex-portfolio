@@ -3,7 +3,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   devtools: { enabled: true },
 
-  modules: ['@unocss/nuxt', '@nuxt/fonts'],
+  modules: ['@unocss/nuxt', '@nuxt/fonts', '@nuxtjs/sanity'],
 
   css: ['~/assets/css/main.css'],
 
@@ -34,16 +34,23 @@ export default defineNuxtConfig({
     ],
   },
 
-  // Headless backend wiring. Falls back to local seed when unset, so the
-  // site runs with zero credentials and "connects" the moment you add a
-  // Sanity project id (see /sanity studio + composables/useWorks).
-  runtimeConfig: {
-    public: {
-      sanity: {
-        projectId: process.env.NUXT_PUBLIC_SANITY_PROJECT_ID || '',
-        dataset: process.env.NUXT_PUBLIC_SANITY_DATASET || 'production',
-        apiVersion: '2024-10-01',
-      },
+  // Headless backend (@nuxtjs/sanity). With no projectId the module just warns
+  // and the site runs entirely on the local seed (useContent gates on this);
+  // set NUXT_PUBLIC_SANITY_PROJECT_ID and it "connects" — same data shape.
+  // Visual editing powers the Studio's Presentation click-to-edit overlays; it
+  // stays dormant until the preview cookie is set from /upload (Presentation).
+  sanity: {
+    projectId: process.env.NUXT_PUBLIC_SANITY_PROJECT_ID || '',
+    dataset: process.env.NUXT_PUBLIC_SANITY_DATASET || 'production',
+    apiVersion: '2024-10-01',
+    useCdn: true,
+    visualEditing: {
+      studioUrl: process.env.NUXT_PUBLIC_SANITY_STUDIO_URL || '/upload',
+      stega: true,
+      mode: 'live-visual-editing',
+      // Server-only viewer token for authenticated preview queries (unset until
+      // the project is wired; the module keeps it off the client bundle).
+      token: process.env.SANITY_VIEWER_TOKEN,
     },
   },
 

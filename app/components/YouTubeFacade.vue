@@ -5,6 +5,8 @@
  * (and all of YouTube's weight) loads on demand. The video id is the single
  * parametric "host" input, so works are fully data-driven.
  */
+import { youtubeId } from '~/lib/youtube'
+
 const props = defineProps<{
   youtubeId: string
   poster?: string
@@ -13,15 +15,18 @@ const props = defineProps<{
 
 const playing = ref(false)
 
+// Normalise whatever the studio stored (link or bare id) to the 11-char id.
+const vid = computed(() => youtubeId(props.youtubeId) ?? props.youtubeId)
+
 // maxres isn't guaranteed to exist; hq always does — fall back on error.
-const thumb = ref(props.poster || `https://i.ytimg.com/vi/${props.youtubeId}/maxresdefault.jpg`)
+const thumb = ref(props.poster || `https://i.ytimg.com/vi/${vid.value}/maxresdefault.jpg`)
 const onThumbError = () => {
-  if (!props.poster) thumb.value = `https://i.ytimg.com/vi/${props.youtubeId}/hqdefault.jpg`
+  if (!props.poster) thumb.value = `https://i.ytimg.com/vi/${vid.value}/hqdefault.jpg`
 }
 
 const embedSrc = computed(
   () =>
-    `https://www.youtube-nocookie.com/embed/${props.youtubeId}` +
+    `https://www.youtube-nocookie.com/embed/${vid.value}` +
     `?autoplay=1&rel=0&modestbranding=1&playsinline=1`,
 )
 </script>
