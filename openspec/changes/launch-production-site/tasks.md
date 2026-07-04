@@ -20,33 +20,39 @@
 
 ## 3. Vercel deployment (.vercel.app first — D4)
 
-- [ ] 3.1 Set all 7 env vars (D3 table) on Vercel for Production; `SANITY_STUDIO_PREVIEW_URL`
-      temporarily = the .vercel.app URL
-- [ ] 3.2 Deploy to production (`git push` → Vercel build, or `vercel --prod`)
-- [ ] 3.3 Smoke: `/` = 200 + works SSR'd from Sanity (not seed), `/upload` = 200 + studio
-      assets load, deep-link `/upload/structure` = 200 (SPA rewrite works)
-- [ ] 3.4 Add .vercel.app origin to Sanity CORS (allow credentials); owner logs into
-      /upload on prod and repeats protocol 1.2 once
+- [x] 3.1 All 7 env vars set on Vercel Production. Note: `alex-portfolio.vercel.app`
+      belongs to a DIFFERENT (old Vue) project — this project's domain is
+      `alex-portfolio-ten-sigma.vercel.app`; preview URL went straight to
+      `https://alexwedderburn.com` (4.4 folded in, one redeploy saved)
+- [x] 3.2 Deployed via `vercel --prod`. First build failed: `pnpm --dir studio install`
+      resolved to the ROOT workspace and never installed studio deps — fixed with
+      `studio/pnpm-workspace.yaml` (own workspace root; commit d0cca94)
+- [x] 3.3 Smoke green on .vercel.app AND apex: `/` 200 with 7 works SSR'd from Sanity
+      (incl. "Boiler Room Set", not in seed), 0 stega chars, `/upload` +
+      `/upload/structure` 200, studio assets load
+- [x] 3.4 CORS: added `https://alex-portfolio-ten-sigma.vercel.app` +
+      `https://alexwedderburn.com` (credentials allowed). REMAINING (owner): log into
+      /upload on prod and run protocol 1.2 once
 
 ## 4. Custom domain — alexwedderburn.com (layout C)
 
-- [ ] 4.1 Add `alexwedderburn.com` (primary) + `www.alexwedderburn.com` (redirect) to the
-      Vercel project
-- [ ] 4.2 Spaceship API: create `A @ → 76.76.21.21` and `CNAME www → cname.vercel-dns.com`;
-      re-list records to confirm both exist
-- [ ] 4.3 Wait for DNS + cert: `https://alexwedderburn.com` = 200 with valid cert;
-      `https://www.alexwedderburn.com` 308-redirects to apex
-- [ ] 4.4 Flip `SANITY_STUDIO_PREVIEW_URL` → `https://alexwedderburn.com`, redeploy
-      (bakes into studio build); add `https://alexwedderburn.com` to Sanity CORS
-      (allow credentials); remove none — localhost + .vercel.app stay for dev/debug
+- [x] 4.1 Both domains added to the Vercel project; www configured as 308 → apex via
+      the project-domains API (`redirectStatusCode: 308`)
+- [x] 4.2 Spaceship API PUT returned 204; re-list confirms exactly `A @ 76.76.21.21`
+      + `CNAME www cname.vercel-dns.com` (ttl 1800)
+- [x] 4.3 Verified: apex 200 with valid cert (ssl_verify_result=0); www 308 → apex
+- [x] 4.4 Preview URL flipped + redeployed; `alexwedderburn.com` string confirmed baked
+      into the served studio bundle; CORS covers apex; localhost + .vercel.app kept
 - [ ] 4.5 Owner: full Presentation round-trip on https://alexwedderburn.com/upload
+      (studio now lands on Manage/Works; Preview is the second tab)
 
 ## 5. Cost guardrails
 
-- [ ] 5.1 Verify org billing has NO payment method; record trial end date (~2026-08-03)
-      in the project memory as a non-event checkpoint
-- [ ] 5.2 Assert only free-tier features are load-bearing: Presentation, orderable
-      drag-reorder, Viewer token, public dataset (all confirmed free-tier)
+- [ ] 5.1 Owner (console action): verify org billing has NO payment method. Trial end
+      (~2026-08-03) recorded in project memory as a non-event checkpoint
+- [x] 5.2 Asserted: only free-tier features load-bearing — Presentation, orderable
+      drag-reorder, Viewer token, public dataset. The new studio config only REMOVES
+      surfaces (Vision, tasks, scheduled publishing); nothing Growth-only added
 - [ ] 5.3 Owner: invite artist as Administrator (their Google email) when ready —
       unblocks handoff, not launch
 
