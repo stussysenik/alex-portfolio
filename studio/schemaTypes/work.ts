@@ -1,3 +1,4 @@
+import { createElement } from 'react'
 import { defineField, defineType } from 'sanity'
 import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list'
 import { youtubeId } from '../lib/youtube'
@@ -55,5 +56,19 @@ export const work = defineType({
       description: 'Accessible description of the piece.',
     }),
   ],
-  preview: { select: { title: 'name', subtitle: 'artist', media: 'poster' } },
+  // List thumbnails: the custom poster wins; otherwise every work falls back
+  // to its YouTube thumbnail, so no valid entry shows a generic document icon.
+  preview: {
+    select: { title: 'name', subtitle: 'artist', media: 'poster', youtube: 'youtubeId' },
+    prepare({ title, subtitle, media, youtube }) {
+      const id = youtubeId(youtube)
+      const fallback = id
+        ? createElement('img', {
+            src: `https://img.youtube.com/vi/${id}/mqdefault.jpg`,
+            style: { width: '100%', height: '100%', objectFit: 'cover' },
+          })
+        : undefined
+      return { title, subtitle, media: media?.asset ? media : fallback }
+    },
+  },
 })

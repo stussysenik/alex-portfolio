@@ -2,9 +2,9 @@
 /**
  * Devtools — a Cmd+K, iced/imgui-style design surface for this portfolio.
  *
- * Feature-flagged: only mounts in `nuxt dev` or when the URL carries
- * `?devtools` (so a client can open it on the live preview to verify, while
- * normal visitors never see it). Everything here is the tool's own chrome —
+ * Feature-flagged: only activates when the URL carries `?devtools` — in every
+ * environment, dev included — so the main page is always clean and the tool is
+ * an explicit opt-in. Everything here is the tool's own chrome —
  * it deliberately uses hardcoded styles, never the site's design tokens, so
  * editing the site can't restyle the panel.
  *
@@ -31,7 +31,7 @@ function onKey(e: KeyboardEvent) {
 }
 
 onMounted(() => {
-  enabled.value = import.meta.dev || new URLSearchParams(window.location.search).has('devtools')
+  enabled.value = new URLSearchParams(window.location.search).has('devtools')
   if (!enabled.value) return
   init()
   // Default the edit tab to the breakpoint you're actually looking at.

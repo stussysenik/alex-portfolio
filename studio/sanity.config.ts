@@ -16,9 +16,12 @@ import { structure } from './structure'
  *      running site ('http://localhost:3000' in dev; the prod URL live).
  *   3. pnpm dev  → studio at http://localhost:3333/upload
  *
- * Presentation is the default workspace: content forms on the left, the live
- * site on the right, with click-to-edit overlays (powered by the Nuxt app's
- * @nuxtjs/sanity visual editing + the /preview/enable endpoint).
+ * Two intentional rooms, in artist language:
+ *   Manage  (default) — the Works list: create, edit, drag-to-reorder.
+ *   Preview           — the live site with click-to-edit overlays (powered by
+ *                       the Nuxt app's visual editing + /preview/enable).
+ * Everything else (Vision, tasks, scheduled publishing, announcements) is
+ * dev-only or disabled — the artist sees exactly these two surfaces.
  */
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'your-project-id'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
@@ -34,7 +37,9 @@ export default defineConfig({
   projectId,
   dataset,
   plugins: [
+    structureTool({ structure, title: 'Manage' }),
     presentationTool({
+      title: 'Preview',
       previewUrl: {
         initial: previewOrigin,
         previewMode: { enable: '/preview/enable' },
@@ -54,9 +59,13 @@ export default defineConfig({
         },
       },
     }),
-    structureTool({ structure }),
-    visionTool(),
+    // GROQ playground for developers only — never in the artist's studio.
+    ...(process.env.NODE_ENV !== 'production' ? [visionTool()] : []),
   ],
+  // Collaboration chrome off: the studio is a deterministic two-room tool.
+  scheduledPublishing: { enabled: false },
+  tasks: { enabled: false },
+  announcements: { enabled: false },
   schema: {
     types: schemaTypes,
     templates: (prev) => prev.filter((t) => !SINGLETONS.has(t.schemaType)),
@@ -65,6 +74,11 @@ export default defineConfig({
     newDocumentOptions: (prev, { creationContext }) =>
       creationContext.type === 'global'
         ? prev.filter((t) => !SINGLETONS.has(t.templateId))
+        : prev,
+    // Singletons can never be duplicated or deleted from the UI.
+    actions: (prev, { schemaType }) =>
+      SINGLETONS.has(schemaType)
+        ? prev.filter((a) => a.action !== 'duplicate' && a.action !== 'delete')
         : prev,
   },
 })

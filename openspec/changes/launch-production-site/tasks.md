@@ -13,9 +13,10 @@
 
 ## 2. Commit
 
-- [ ] 2.1 Review working tree (`git status`, no secrets: `.env.local` files ignored,
+- [x] 2.1 Review working tree (`git status`, no secrets: `.env.local` files ignored,
       `studio/import/seed.ndjson` decision — commit the generator, ignore the artifact)
-- [ ] 2.2 Single commit to `main` of the integrated feature + this openspec change
+- [x] 2.2 Single commit to `main` of the integrated feature + this openspec change
+      (`01aef32`, tag `v1.0.0`; local only — push held until Vercel env is set, D3)
 
 ## 3. Vercel deployment (.vercel.app first — D4)
 

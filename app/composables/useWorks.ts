@@ -42,6 +42,12 @@ export function useContent() {
     }))
   }
 
-  // Live mode: query the studio (stega + live preview flow through this).
-  return useSanityQuery<Content>(contentQuery)
+  // Live mode: query the studio. Stega (invisible click-to-edit encoding) is
+  // opted into per-request: only preview sessions get encoded strings — the
+  // module's client-level default would otherwise stega EVERY visitor, and the
+  // zero-width characters break text wrapping (titles clip at the viewport).
+  const visualEditing = useSanityVisualEditingState()
+  return useSanityQuery<Content>(contentQuery, undefined, {
+    queryOptions: { stega: visualEditing?.enabled === true },
+  })
 }

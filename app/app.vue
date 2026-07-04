@@ -8,7 +8,7 @@
     </Head>
     <AmbientBackground />
     <NuxtPage />
-    <!-- Cmd+K design devtool: dev-only, or ?devtools on a live preview. -->
+    <!-- Cmd+K design devtool: opt-in via ?devtools only. -->
     <Devtools />
   </div>
 </template>
