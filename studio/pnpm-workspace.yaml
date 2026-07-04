@@ -1,0 +1,9 @@
+# Marks the studio as its own workspace root: without this, `pnpm --dir studio
+# install` walks up to the repo's pnpm-workspace.yaml, treats the ROOT as the
+# project, and never installs the studio's deps (Vercel: "sanity: command not
+# found"). Also allows the build scripts the studio toolchain needs.
+verifyDepsBeforeRun: false
+onlyBuiltDependencies:
+  - esbuild
+allowBuilds:
+  esbuild: true
